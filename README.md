@@ -433,3 +433,13 @@ jobs:
           name: panel3x-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+- name: compilar apk
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: publicar apk
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel3x-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
