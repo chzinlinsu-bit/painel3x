@@ -423,3 +423,13 @@ jobs:
               <div style="text-align:right"><div class="ph">seca</div><div class="big" id="dr">0</div></div>
             </div>
             <div class="sig frio" id="card"><div class="flash" id="fl"></div>
+- name: compilar apk
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: publicar apk
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel3x-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
